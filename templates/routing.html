@@ -58,6 +58,169 @@
       font-weight: 800;
       color: #047857;
     }
+
+    .agrox-map-widget {
+      position: absolute;
+      top: -24px;
+      right: 0;
+      transform: translateX(18px);
+      z-index: 1000;
+    }
+
+    .agrox-trigger {
+      position: relative;
+      z-index: 1002;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border: 3px solid #f8fafc;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b432d 0%, #0a3d2b 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 0 5px rgba(245, 191, 78, 0.18), 0 0 18px rgba(245, 191, 78, 0.9), 0 5px 18px rgba(11, 67, 45, 0.42);
+      animation: agroxPulse 2.2s ease-in-out infinite;
+    }
+
+    .agrox-leaf-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      color: #ffffff;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+    }
+
+    .agrox-trigger:hover,
+    .agrox-trigger:focus-visible {
+      background: linear-gradient(135deg, #0a3a2b 0%, #083b2d 100%);
+      transform: scale(1.06) translateX(2px);
+      outline: 3px solid rgba(245, 191, 78, 0.35);
+      outline-offset: 3px;
+    }
+
+    .agrox-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 1001;
+      transform: translate(-50%, -50%);
+      width: min(650px, calc(100vw - 40px));
+      max-height: min(720px, calc(100vh - 48px));
+      background: #f0fdf4;
+      color: #0f172a;
+      border: 2px solid #047857;
+      border-radius: 14px;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .agrox-dialog[hidden] {
+      display: none;
+    }
+
+    .agrox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(2px);
+    }
+
+    .agrox-backdrop[hidden] {
+      display: none;
+    }
+
+    .agrox-dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #ecfdf5;
+      border-bottom: 1px solid #d1fae5;
+    }
+
+    .agrox-dialog-header h3 {
+      margin: 0;
+      color: #166534;
+      font-size: 1rem;
+    }
+
+    .agrox-close {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 2px 5px;
+    }
+
+    .agrox-content {
+      padding: 24px;
+      font-size: 0.94rem;
+    }
+
+    .agrox-prompt {
+      margin: 0 0 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .agrox-match {
+      padding: 12px;
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+      background: #f8fffb;
+    }
+
+    .agrox-match h4 {
+      margin: 0 0 5px;
+      color: #166534;
+      font-size: 1rem;
+    }
+
+    .agrox-match p {
+      margin: 5px 0;
+      color: #334155;
+    }
+
+    .agrox-reasons {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #475569;
+    }
+
+    .agrox-reasons li {
+      margin: 5px 0;
+    }
+
+    .agrox-method {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .agrox-method strong {
+      color: #166534;
+    }
+
+    @keyframes agroxPulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.18), 0 5px 18px rgba(15, 118, 110, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.04), 0 5px 26px rgba(22, 163, 74, 0.55); }
+    }
+
+    @media (max-width: 640px) {
+      .agrox-map-widget { top: -18px; right: 0; transform: translateX(10px); }
+      .agrox-dialog { width: calc(100vw - 24px); max-height: calc(100vh - 28px); }
+      .agrox-content { padding: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -208,7 +371,25 @@
     </div>
 
     <!-- Map Container -->
-    <div class="card-panel" style="padding:16px;">
+    <div class="card-panel" style="padding:16px; position:relative;">
+      <div class="agrox-map-widget">
+        <button id="agroxTrigger" class="agrox-trigger" type="button" aria-label="Open AgroX AI Assistant" aria-expanded="false" onclick="toggleAgroX()">
+          <svg class="agrox-leaf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M19.4 3.7c-1.8-1.1-4.1-1.5-6.2-1.1C9.9 3.4 7.2 5.5 5.8 8.8c-1.6 3.8-1.5 8.1.9 11.2 2.4 3.1 7.2 4.2 11.1 2.6 4-1.6 6.6-5.7 5.9-10.1-.3-2.1-1.2-4.1-3.1-6.1Zm-8.8 12.8c-1.6-1.8-2.1-4.8-1.1-7.2.8-1.9 2.6-3.4 4.7-4.1-.4 1.4-.2 3.1.6 4.6.8 1.5 2 2.6 3.4 3.4-2 .8-4.2 1.8-7.6 3.3Z"/>
+          </svg>
+        </button>
+        <div id="agroxBackdrop" class="agrox-backdrop" hidden onclick="closeAgroX()"></div>
+        <section id="agroxDialog" class="agrox-dialog" role="dialog" aria-labelledby="agroxTitle" hidden>
+          <div class="agrox-dialog-header">
+            <h3 id="agroxTitle">AgroX AI Assistant</h3>
+            <button class="agrox-close" type="button" aria-label="Close AgroX" onclick="closeAgroX()">✕</button>
+          </div>
+          <div id="agroxContent" class="agrox-content">
+            <p class="agrox-prompt">Confused on choosing the best buyer? - Ask AgroX - your AI assistant</p>
+            <div class="agrox-method"><strong>How AgroX calculates its recommendation:</strong><br>Crop match 35% · Price attractiveness 25% · Distance proximity 20% · Buyer reliability 20%.</div>
+          </div>
+        </section>
+      </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <div style="font-size:0.95rem; font-weight:700; color:var(--navy);">
           📍 Interactive Tamil Nadu Agricultural Corridor
@@ -274,6 +455,7 @@
               <th>Available Qty</th>
               <th>Price Index</th>
               <th>Distance</th>
+              <th>AI Confidence</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -349,6 +531,7 @@
       initMap();
       await fetchMarketData();
       refreshWorkspace();
+      setTimeout(() => openAgroX(), 15000);
     });
 
     function initMap() {
@@ -379,6 +562,88 @@
       } catch (e) {
         console.error('Failed to fetch market pins:', e);
       }
+    }
+
+    function escapeAgroXHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[character]));
+    }
+
+    function getAgroXRecommendation() {
+      if (document.getElementById('userPerspective').value !== 'farmer') {
+        return null;
+      }
+
+      const candidates = getFilteredTargets()
+        .filter(buyer => typeof buyer.ai_score === 'number')
+        .sort((left, right) => right.ai_score - left.ai_score);
+      return candidates[0] || null;
+    }
+
+    function renderAgroXRecommendation() {
+      const content = document.getElementById('agroxContent');
+      const buyer = getAgroXRecommendation();
+      if (!content) return;
+
+      if (!buyer) {
+        content.innerHTML = '<p class="agrox-prompt">Confused on choosing the best buyer? - Ask AgroX - your AI assistant</p><p>No scored buyer matches the current farmer perspective and crop filter yet.</p><div class="agrox-method"><strong>How AgroX calculates its recommendation:</strong><br>Crop match 35% · Price attractiveness 25% · Distance proximity 20% · Buyer reliability 20%.</div>';
+        return;
+      }
+
+      const distance = Number(buyer.score_distance_km ?? buyer.distance_km ?? 0);
+      const totalOrders = Number(buyer.total_orders || 0);
+      const successfulOrders = Number(buyer.successful_orders || 0);
+      const successRate = totalOrders > 0 ? Math.round((successfulOrders / totalOrders) * 100) : 0;
+      const reasons = [
+        `Offers a competitive bid of ₹${Number(buyer.buyer_max_bid || 0).toLocaleString()} per quintal.`,
+        `Located ${distance.toFixed(1)} km from the farmer origin.`,
+        totalOrders > 0
+          ? `Has a ${successRate}% transaction success track record (${successfulOrders}/${totalOrders} orders).`
+          : 'Is a newly listed buyer with no completed transaction history yet.'
+      ];
+
+      content.innerHTML = `
+        <p class="agrox-prompt">AgroX recommends the highest-scoring buyer for your current crop filter.</p>
+        <div class="agrox-match">
+          <h4>${escapeAgroXHtml(buyer.name)}</h4>
+          <p><strong>Location:</strong> ${escapeAgroXHtml(buyer.location)}</p>
+          <p><strong>Bid:</strong> ₹${Number(buyer.buyer_max_bid || 0).toLocaleString()} / quintal</p>
+          <p><strong>AI Confidence:</strong> ${Number(buyer.ai_score).toFixed(1)}% <span class="badge badge-approved">${escapeAgroXHtml(buyer.ai_rating || 'Scored')}</span></p>
+          <ul class="agrox-reasons">${reasons.map(reason => `<li>${escapeAgroXHtml(reason)}</li>`).join('')}</ul>
+        </div>
+      `;
+    }
+
+    function openAgroX() {
+      const dialog = document.getElementById('agroxDialog');
+      const trigger = document.getElementById('agroxTrigger');
+      const backdrop = document.getElementById('agroxBackdrop');
+      if (!dialog || !trigger || !backdrop) return;
+      renderAgroXRecommendation();
+      dialog.hidden = false;
+      backdrop.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeAgroX() {
+      const dialog = document.getElementById('agroxDialog');
+      const trigger = document.getElementById('agroxTrigger');
+      const backdrop = document.getElementById('agroxBackdrop');
+      if (!dialog || !trigger || !backdrop) return;
+      dialog.hidden = true;
+      backdrop.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleAgroX() {
+      const dialog = document.getElementById('agroxDialog');
+      if (dialog && dialog.hidden) openAgroX();
+      else closeAgroX();
     }
 
     function refreshWorkspace() {
@@ -747,7 +1012,7 @@
       if (!records.length) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" style="text-align:center; color: var(--text-muted); padding: 24px;">
+            <td colspan="9" style="text-align:center; color: var(--text-muted); padding: 24px;">
               No destinations match the selected crop filter.
             </td>
           </tr>
@@ -760,12 +1025,18 @@
         return `
           <tr>
             <td><span class="badge ${isFarmer ? 'badge-approved' : 'badge-agristack'}">${isFarmer ? r.unique_license_id : r.farmer_id}</span></td>
-            <td><strong>${r.name}</strong><br><small style="color:var(--text-muted)">${r.phone}</small></td>
+            <td>
+              <strong>${r.name}</strong>
+              <br><small style="color:var(--text-muted)">${r.phone}</small>
+            </td>
             <td>${r.location}</td>
             <td><strong>${isFarmer ? r.crop_demanded : r.crop_type}</strong></td>
             <td>${isFarmer ? 'Demand Match' : r.quantity_quintals + ' Qtl'}</td>
             <td style="color:#047857; font-weight:700;">₹${(isFarmer ? r.buyer_max_bid : r.expected_price).toLocaleString()}</td>
             <td style="font-weight:700; color:#1d4ed8;">${dist.toFixed(1)} km</td>
+            <td>
+              ${isFarmer && typeof r.ai_score === 'number' ? `<span class="badge ${r.ai_rating === 'High' ? 'badge-approved' : r.ai_rating === 'Good' ? 'badge-agristack' : 'badge-pending'}">${r.ai_score.toFixed(1)}% ${r.ai_rating}</span>` : '<span style="color:var(--text-muted);">N/A</span>'}
+            </td>
             <td>
               <button class="btn btn-sm btn-primary" onclick="selectTargetFromTable(${r.latitude}, ${r.longitude}, '${r.name}')">
                 📍 Route Here

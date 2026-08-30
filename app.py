@@ -32,6 +32,18 @@ def haversine_distance(lat1, lon1, lat2, lon2):
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return round(R * c, 2)
 
+def calculate_confidence_score(farmer_crop, farmer_price, buyer_crop, buyer_bid, dist_km, tot_orders, succ_orders):
+    crop_match = 0.0 if farmer_crop.strip().lower() != buyer_crop.strip().lower() else 1.0
+    price_attractiveness = min(1.0, max(0.0, buyer_bid / farmer_price)) if farmer_price > 0 else 1.0
+    distance_proximity = max(0.0, 1.0 - (dist_km / 500.0))
+    volume_factor = min(1.0, math.log10(tot_orders + 1) / 2.0) if tot_orders > 0 else 0.5
+    buyer_reliability = ((succ_orders + 2) / (tot_orders + 4)) * volume_factor
+
+    score = (crop_match * 0.35 + price_attractiveness * 0.25 + distance_proximity * 0.20 + buyer_reliability * 0.20) * 100
+    score = round(score, 2)
+    rating = 'High' if score >= 80 else 'Good' if score >= 60 else 'Moderate' if score >= 40 else 'Low'
+    return score, rating
+
 VEHICLE_CONFIGS = {
     'Mini Car / Pickup': {'base': 250.0, 'rate': 12.0, 'capacity': 10.0, 'name': 'Mini Car / Pickup'},
     'Car / Mini': {'base': 250.0, 'rate': 12.0, 'capacity': 10.0, 'name': 'Mini Car / Pickup'},
@@ -291,6 +303,7 @@ def add_agristack_farmer():
 @app.route('/api/market/all-pins', methods=['GET'])
 def get_market_pins():
     fpo_id = request.args.get('fpo_id')
+    farmer_id = request.args.get('farmer_id')
     conn = get_db_connection()
     cursor = conn.cursor()
 
@@ -300,8 +313,50 @@ def get_market_pins():
         cursor.execute("SELECT * FROM farmers")
     farmers = [dict(row) for row in cursor.fetchall()]
 
+    if farmer_id:
+        cursor.execute("SELECT * FROM farmers WHERE farmer_id = ?", (farmer_id,))
+    else:
+        cursor.execute("SELECT * FROM farmers ORDER BY farmer_id LIMIT 1")
+    scoring_farmer = cursor.fetchone()
+
+    cursor.execute("""
+        SELECT buyer_id,
+               COUNT(*) AS total_orders,
+               SUM(CASE WHEN farmer_approval_status = 'Approved' THEN 1 ELSE 0 END) AS successful_orders
+        FROM orders_and_bills
+        GROUP BY buyer_id
+    """)
+    order_stats = {row['buyer_id']: row for row in cursor.fetchall()}
+
     cursor.execute("SELECT * FROM buyers")
     buyers = [dict(row) for row in cursor.fetchall()]
+
+    if scoring_farmer:
+        farmer_lat = float(scoring_farmer['latitude'])
+        farmer_lng = float(scoring_farmer['longitude'])
+        farmer_crop = scoring_farmer['crop_type']
+        farmer_price = float(scoring_farmer['expected_price'])
+        for buyer in buyers:
+            distance = haversine_distance(farmer_lat, farmer_lng, buyer['latitude'], buyer['longitude'])
+            stats = order_stats.get(buyer['buyer_id'])
+            total_orders = int(stats['total_orders']) if stats else 0
+            successful_orders = int(stats['successful_orders'] or 0) if stats else 0
+            score, rating = calculate_confidence_score(
+                farmer_crop,
+                farmer_price,
+                buyer['crop_demanded'],
+                float(buyer['buyer_max_bid']),
+                distance,
+                total_orders,
+                successful_orders
+            )
+            buyer['ai_score'] = score
+            buyer['ai_rating'] = rating
+            buyer['confidence_score'] = score
+            buyer['confidence_rating'] = rating
+            buyer['score_distance_km'] = distance
+            buyer['total_orders'] = total_orders
+            buyer['successful_orders'] = successful_orders
 
     cursor.execute("SELECT * FROM drivers")
     drivers = [dict(row) for row in cursor.fetchall()]
