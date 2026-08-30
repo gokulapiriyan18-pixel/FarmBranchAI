@@ -61,12 +61,20 @@
 
     .routing-map-shell {
       position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .routing-map-shell .map-container {
+      flex: 1;
+      min-width: 0;
     }
 
     .agrox-map-widget {
-      position: absolute;
-      top: 14px;
-      right: 18px;
+      position: relative;
+      top: 12px;
+      flex: 0 0 auto;
       z-index: 1000;
       pointer-events: none;
     }
@@ -98,6 +106,7 @@
       height: 26px;
       display: block;
       color: #ffffff;
+      transform: rotate(-42deg);
     }
 
     .agrox-trigger:hover,
@@ -116,7 +125,7 @@
       transform: translate(-50%, -50%);
       width: min(560px, calc(100vw - 40px));
       max-height: min(720px, calc(100vh - 48px));
-      background: #86efac;
+      background: #d1fae5;
       color: #052e16;
       border: 5px solid #14532d;
       border-radius: 16px;
@@ -147,7 +156,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 18px;
-      background: #4ade80;
+      background: #bbf7d0;
       border-bottom: 2px solid #14532d;
     }
 
@@ -185,7 +194,7 @@
       padding: 14px 16px;
       border: 2px solid #166534;
       border-radius: 10px;
-      background: #dcfce7;
+      background: #ecfdf5;
     }
 
     .agrox-match h4 {
@@ -221,7 +230,7 @@
       margin-top: 18px;
       padding: 14px;
       border-radius: 8px;
-      background: #bbf7d0;
+      background: #ecfdf5;
       color: #14532d;
       line-height: 1.5;
       border: 1px solid #166534;
@@ -247,7 +256,7 @@
     }
 
     @media (max-width: 640px) {
-      .agrox-map-widget { top: 10px; right: 10px; }
+      .agrox-map-widget { top: 8px; }
       .agrox-dialog { width: calc(100vw - 24px); max-height: calc(100vh - 28px); }
       .agrox-content { padding: 18px; }
     }
@@ -412,6 +421,7 @@
       </div>
 
       <div class="routing-map-shell">
+        <div id="routingMap" class="map-container" style="height: 520px;"></div>
         <div class="agrox-map-widget">
           <button id="agroxTrigger" class="agrox-trigger" type="button" aria-label="Open AgroX AI Assistant" aria-expanded="false" onclick="toggleAgroX()">
             <svg class="agrox-leaf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -420,7 +430,6 @@
             </svg>
           </button>
         </div>
-        <div id="routingMap" class="map-container" style="height: 520px;"></div>
       </div>
 
       <!-- Multi-Tier Cost Breakdown Box -->
