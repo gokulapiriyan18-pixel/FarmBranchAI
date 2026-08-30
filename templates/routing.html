@@ -59,45 +59,52 @@
       color: #047857;
     }
 
+    .routing-map-shell {
+      position: relative;
+    }
+
     .agrox-map-widget {
       position: absolute;
-      top: -24px;
-      right: 0;
-      transform: translateX(18px);
+      top: 14px;
+      right: 18px;
       z-index: 1000;
+      pointer-events: none;
     }
 
     .agrox-trigger {
+      pointer-events: auto;
       position: relative;
       z-index: 1002;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       padding: 0;
-      border: 3px solid #f8fafc;
+      border: 0;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0b432d 0%, #0a3d2b 100%);
+      background: #14532d;
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 0 0 5px rgba(245, 191, 78, 0.18), 0 0 18px rgba(245, 191, 78, 0.9), 0 5px 18px rgba(11, 67, 45, 0.42);
-      animation: agroxPulse 2.2s ease-in-out infinite;
+      box-shadow:
+        0 0 0 3px rgba(251, 191, 36, 0.45),
+        0 0 16px 4px rgba(245, 158, 11, 0.85),
+        0 0 28px 8px rgba(252, 211, 77, 0.55);
+      animation: agroxPulse 2s ease-in-out infinite;
     }
 
     .agrox-leaf-icon {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       display: block;
       color: #ffffff;
-      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
     }
 
     .agrox-trigger:hover,
     .agrox-trigger:focus-visible {
-      background: linear-gradient(135deg, #0a3a2b 0%, #083b2d 100%);
-      transform: scale(1.06) translateX(2px);
-      outline: 3px solid rgba(245, 191, 78, 0.35);
+      background: #166534;
+      transform: scale(1.06);
+      outline: 2px solid rgba(251, 191, 36, 0.7);
       outline-offset: 3px;
     }
 
@@ -105,15 +112,15 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      z-index: 1001;
+      z-index: 2200;
       transform: translate(-50%, -50%);
-      width: min(650px, calc(100vw - 40px));
+      width: min(560px, calc(100vw - 40px));
       max-height: min(720px, calc(100vh - 48px));
-      background: #f0fdf4;
-      color: #0f172a;
-      border: 2px solid #047857;
-      border-radius: 14px;
-      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+      background: #86efac;
+      color: #052e16;
+      border: 5px solid #14532d;
+      border-radius: 16px;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.38);
       overflow-x: hidden;
       overflow-y: auto;
     }
@@ -125,8 +132,8 @@
     .agrox-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 999;
-      background: rgba(15, 23, 42, 0.42);
+      z-index: 2100;
+      background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(2px);
     }
 
@@ -139,85 +146,108 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      background: #ecfdf5;
-      border-bottom: 1px solid #d1fae5;
+      padding: 14px 18px;
+      background: #4ade80;
+      border-bottom: 2px solid #14532d;
     }
 
     .agrox-dialog-header h3 {
       margin: 0;
-      color: #166534;
-      font-size: 1rem;
+      color: #052e16;
+      font-size: 1.08rem;
+      font-weight: 800;
     }
 
     .agrox-close {
       border: 0;
       background: transparent;
-      color: #475569;
+      color: #052e16;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
       padding: 2px 5px;
     }
 
     .agrox-content {
       padding: 24px;
-      font-size: 0.94rem;
+      font-size: 1rem;
+      color: #052e16;
     }
 
     .agrox-prompt {
       margin: 0 0 12px;
-      color: #475569;
-      line-height: 1.45;
+      color: #14532d;
+      line-height: 1.5;
+      font-weight: 600;
     }
 
     .agrox-match {
-      padding: 12px;
-      border: 1px solid #d1fae5;
-      border-radius: 8px;
-      background: #f8fffb;
+      padding: 14px 16px;
+      border: 2px solid #166534;
+      border-radius: 10px;
+      background: #dcfce7;
     }
 
     .agrox-match h4 {
-      margin: 0 0 5px;
-      color: #166534;
-      font-size: 1rem;
+      margin: 0 0 8px;
+      color: #052e16;
+      font-size: 1.12rem;
+      font-weight: 800;
     }
 
     .agrox-match p {
-      margin: 5px 0;
-      color: #334155;
+      margin: 7px 0;
+      color: #14532d;
+      font-size: 1rem;
+    }
+
+    .agrox-score {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #052e16;
     }
 
     .agrox-reasons {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      color: #475569;
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #14532d;
     }
 
     .agrox-reasons li {
-      margin: 5px 0;
+      margin: 6px 0;
     }
 
     .agrox-method {
       margin-top: 18px;
       padding: 14px;
       border-radius: 8px;
-      background: #f1f5f9;
-      color: #334155;
+      background: #bbf7d0;
+      color: #14532d;
       line-height: 1.5;
+      border: 1px solid #166534;
     }
 
     .agrox-method strong {
-      color: #166534;
+      color: #052e16;
     }
 
     @keyframes agroxPulse {
-      0%, 100% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.18), 0 5px 18px rgba(15, 118, 110, 0.35); }
-      50% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0.04), 0 5px 26px rgba(22, 163, 74, 0.55); }
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(251, 191, 36, 0.4),
+          0 0 14px 4px rgba(245, 158, 11, 0.75),
+          0 0 24px 6px rgba(252, 211, 77, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 0 6px rgba(251, 191, 36, 0.22),
+          0 0 22px 8px rgba(250, 204, 21, 0.95),
+          0 0 36px 12px rgba(245, 158, 11, 0.7);
+      }
     }
 
     @media (max-width: 640px) {
-      .agrox-map-widget { top: -18px; right: 0; transform: translateX(10px); }
+      .agrox-map-widget { top: 10px; right: 10px; }
       .agrox-dialog { width: calc(100vw - 24px); max-height: calc(100vh - 28px); }
       .agrox-content { padding: 18px; }
     }
@@ -371,26 +401,8 @@
     </div>
 
     <!-- Map Container -->
-    <div class="card-panel" style="padding:16px; position:relative;">
-      <div class="agrox-map-widget">
-        <button id="agroxTrigger" class="agrox-trigger" type="button" aria-label="Open AgroX AI Assistant" aria-expanded="false" onclick="toggleAgroX()">
-          <svg class="agrox-leaf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M19.4 3.7c-1.8-1.1-4.1-1.5-6.2-1.1C9.9 3.4 7.2 5.5 5.8 8.8c-1.6 3.8-1.5 8.1.9 11.2 2.4 3.1 7.2 4.2 11.1 2.6 4-1.6 6.6-5.7 5.9-10.1-.3-2.1-1.2-4.1-3.1-6.1Zm-8.8 12.8c-1.6-1.8-2.1-4.8-1.1-7.2.8-1.9 2.6-3.4 4.7-4.1-.4 1.4-.2 3.1.6 4.6.8 1.5 2 2.6 3.4 3.4-2 .8-4.2 1.8-7.6 3.3Z"/>
-          </svg>
-        </button>
-        <div id="agroxBackdrop" class="agrox-backdrop" hidden onclick="closeAgroX()"></div>
-        <section id="agroxDialog" class="agrox-dialog" role="dialog" aria-labelledby="agroxTitle" hidden>
-          <div class="agrox-dialog-header">
-            <h3 id="agroxTitle">AgroX AI Assistant</h3>
-            <button class="agrox-close" type="button" aria-label="Close AgroX" onclick="closeAgroX()">✕</button>
-          </div>
-          <div id="agroxContent" class="agrox-content">
-            <p class="agrox-prompt">Confused on choosing the best buyer? - Ask AgroX - your AI assistant</p>
-            <div class="agrox-method"><strong>How AgroX calculates its recommendation:</strong><br>Crop match 35% · Price attractiveness 25% · Distance proximity 20% · Buyer reliability 20%.</div>
-          </div>
-        </section>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div class="card-panel" style="padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; padding-right:8px;">
         <div style="font-size:0.95rem; font-weight:700; color:var(--navy);">
           📍 Interactive Tamil Nadu Agricultural Corridor
         </div>
@@ -399,7 +411,17 @@
         </div>
       </div>
 
-      <div id="routingMap" class="map-container" style="height: 520px;"></div>
+      <div class="routing-map-shell">
+        <div class="agrox-map-widget">
+          <button id="agroxTrigger" class="agrox-trigger" type="button" aria-label="Open AgroX AI Assistant" aria-expanded="false" onclick="toggleAgroX()">
+            <svg class="agrox-leaf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 3C7.5 7.2 5 11.8 5.4 16.1c.4 3.6 3.1 5.4 6.6 5.9 3.5-.5 6.2-2.3 6.6-5.9.4-4.3-2.1-8.9-6.6-13.1Z"/>
+              <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 5.4v14.4"/>
+            </svg>
+          </button>
+        </div>
+        <div id="routingMap" class="map-container" style="height: 520px;"></div>
+      </div>
 
       <!-- Multi-Tier Cost Breakdown Box -->
       <div id="costBreakdownContainer" class="pricing-breakdown-card">
@@ -613,7 +635,7 @@
           <h4>${escapeAgroXHtml(buyer.name)}</h4>
           <p><strong>Location:</strong> ${escapeAgroXHtml(buyer.location)}</p>
           <p><strong>Bid:</strong> ₹${Number(buyer.buyer_max_bid || 0).toLocaleString()} / quintal</p>
-          <p><strong>AI Confidence:</strong> ${Number(buyer.ai_score).toFixed(1)}% <span class="badge badge-approved">${escapeAgroXHtml(buyer.ai_rating || 'Scored')}</span></p>
+          <p class="agrox-score">AI Score: ${Number(buyer.ai_score).toFixed(1)}% <span class="badge badge-approved">${escapeAgroXHtml(buyer.ai_rating || 'Scored')}</span></p>
           <ul class="agrox-reasons">${reasons.map(reason => `<li>${escapeAgroXHtml(reason)}</li>`).join('')}</ul>
         </div>
       `;
@@ -1351,5 +1373,17 @@
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
   </script>
+
+  <div id="agroxBackdrop" class="agrox-backdrop" hidden onclick="closeAgroX()"></div>
+  <section id="agroxDialog" class="agrox-dialog" role="dialog" aria-modal="true" aria-labelledby="agroxTitle" hidden>
+    <div class="agrox-dialog-header">
+      <h3 id="agroxTitle">AgroX AI Assistant</h3>
+      <button class="agrox-close" type="button" aria-label="Close AgroX" onclick="closeAgroX()">✕</button>
+    </div>
+    <div id="agroxContent" class="agrox-content">
+      <p class="agrox-prompt">Confused on choosing the best buyer? - Ask AgroX - your AI assistant</p>
+      <div class="agrox-method"><strong>How AgroX calculates its recommendation:</strong><br>Crop match 35% · Price attractiveness 25% · Distance proximity 20% · Buyer reliability 20%.</div>
+    </div>
+  </section>
 </body>
 </html>
